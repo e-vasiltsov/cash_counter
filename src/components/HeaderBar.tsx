@@ -1,11 +1,12 @@
 "use client";
 
 import { Check, Globe, Menu, Moon, Sun } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { LANGUAGES } from "@/data/languages";
 import { useI18n } from "@/i18n/useI18n";
 import { useTheme } from "@/state/preferences";
 import { useSidebar } from "./AppShell";
+import { useEscape } from "./useEscape";
 
 const iconButton = "flex size-11 items-center justify-center text-accent";
 
@@ -34,17 +35,14 @@ function LanguageMenu() {
   const { language, setLanguage } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setOpen(false), []);
 
+  useEscape(open, close);
   useEffect(() => {
     if (!open) return;
     const onPointer = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => document.removeEventListener("pointerdown", onPointer);
   }, [open]);
 
   return (

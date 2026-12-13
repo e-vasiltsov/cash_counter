@@ -3,6 +3,7 @@
 import { ChevronLeft, CircleMinus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { hasInAppHistory } from "@/components/AppShell";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { GroupedList } from "@/components/CurrencyRow";
 import { HeaderBar } from "@/components/HeaderBar";
@@ -28,7 +29,7 @@ export function EditDenominationsScreen({ code }: { code: string }) {
   const parsed = parseDenomination(text);
   const list = denominations(ledger, code);
 
-  const goBack = () => (window.history.length > 1 ? router.back() : router.push("/denominations/"));
+  const goBack = () => (hasInAppHistory() ? router.back() : router.push("/denominations/"));
 
   const add = () => {
     if (parsed === null) return;

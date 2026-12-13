@@ -2,25 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
 import { Banknote, House, SquareEqual, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/useI18n";
+import { useEscape } from "./useEscape";
 
 export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { t } = useI18n();
   const pathname = usePathname();
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, onClose]);
+  useEscape(isOpen, onClose);
 
   const items: { href: string; label: string; icon: LucideIcon; active: boolean }[] = [
     { href: "/", label: t.home, icon: House, active: pathname === "/" },
     { href: "/total/", label: t.sidebarTotal, icon: SquareEqual, active: pathname.startsWith("/total") },
-    { href: "/denominations/", label: t.currencyBills, icon: Banknote, active: pathname.startsWith("/denominations") },
+    { href: "/denominations/", label: t.denominationsNav, icon: Banknote, active: pathname.startsWith("/denominations") },
   ];
 
   return (

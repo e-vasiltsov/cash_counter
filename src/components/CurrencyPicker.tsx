@@ -1,12 +1,13 @@
 "use client";
 
 import { ChevronRight, CircleCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { currenciesByLastEdited, findCurrency } from "@/domain/ledger";
 import { matchesCurrency, useI18n } from "@/i18n/useI18n";
 import { useLedger } from "@/state/ledger-store";
 import { CurrencyRow, GroupedList, groupedRowClass } from "./CurrencyRow";
 import { SearchField } from "./SearchField";
+import { useEscape } from "./useEscape";
 
 /** Selected-currency card on Home, opening a searchable sheet to choose another currency. */
 export function CurrencyPicker() {
@@ -44,11 +45,7 @@ function CurrencySheet({ onClose, title }: { onClose: () => void; title: string 
   const [query, setQuery] = useState("");
   const currencies = currenciesByLastEdited(ledger).filter((c) => matchesCurrency(c, query, language));
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  useEscape(true, onClose);
 
   return (
     <div className="absolute inset-0 z-40 flex flex-col">

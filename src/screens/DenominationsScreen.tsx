@@ -19,7 +19,7 @@ export function DenominationsScreen() {
 
   return (
     <>
-      <HeaderBar title={t.currencyBills} />
+      <HeaderBar title={t.denominationsNav} />
       <div className="shrink-0 px-4 pt-3">
         <SearchField value={query} onChange={setQuery} placeholder={t.searchPrompt} />
       </div>

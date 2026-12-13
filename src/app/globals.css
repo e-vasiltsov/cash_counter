@@ -72,6 +72,17 @@ button {
   cursor: pointer;
 }
 
+/* Hidden until React renders the stored language; reveals itself after 1s if JS never runs. */
+[data-lang-pending] body {
+  visibility: hidden;
+  animation: reveal 0s 1s forwards;
+}
+@keyframes reveal {
+  to {
+    visibility: visible;
+  }
+}
+
 /* ---------- Splash ---------- */
 
 .splash {

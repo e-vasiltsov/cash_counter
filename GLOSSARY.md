@@ -22,6 +22,10 @@ The user's edited list of **Denominations** for a **Currency**, which replaces i
 
 ### Counting
 
+**Ledger**:
+Everything the user has counted on this device: the **Counts** and **Custom denominations** of every **Currency**, plus the **Selected currency**.
+_Avoid_: State, store, wallet
+
 **Count**:
 How many pieces of one **Denomination** the user holds, from 0 to 999,999,999.
 _Avoid_: Quantity, amount

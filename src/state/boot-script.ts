@@ -14,6 +14,7 @@ d.setAttribute("data-theme",t);
 var langs=${JSON.stringify(LANGUAGES.map((l) => l.code))};
 var l=localStorage.getItem(${JSON.stringify(LANGUAGE_KEY)});
 if(langs.indexOf(l)<0){l="en";var n=navigator.languages||[navigator.language];for(var i=0;i<n.length;i++){var c=String(n[i]).toLowerCase();if(langs.indexOf(c)>=0){l=c;break}c=c.split("-")[0];if(langs.indexOf(c)>=0){l=c;break}}}
+if(l!=="en")d.setAttribute("data-lang-pending","");
 d.lang=l;d.dir=${JSON.stringify(RTL_LANGUAGES)}.indexOf(l)>=0?"rtl":"ltr";
 var s=sessionStorage.getItem(${JSON.stringify(SPLASH_SESSION_KEY)});
 d.setAttribute("data-splash",!s&&location.pathname==="/"?"play":"skip");

@@ -47,10 +47,7 @@ export function DenominationRow({
           pattern="[0-9]*"
           aria-label={format(denomination)}
           value={draft ?? String(count)}
-          onFocus={(e) => {
-            setDraft(String(count));
-            e.currentTarget.select();
-          }}
+          onFocus={() => setDraft(String(count))}
           onBlur={() => setDraft(null)}
           onChange={(e) => {
             const digits = e.target.value.replace(/\D/g, "").slice(0, MAX_DIGITS).replace(/^0+(?=\d)/, "");

@@ -12,7 +12,7 @@ const store = createPersistedStore<ledger.Ledger>({
 });
 
 const actions = {
-  selectCurrency: (code: string) => store.set((s) => (s.selectedCurrency === code ? s : { ...s, selectedCurrency: code })),
+  selectCurrency: (code: string) => store.set((s) => ledger.selectCurrency(s, code)),
   increment: (code: string, d: number) => store.set((s) => ledger.increment(s, code, d, Date.now())),
   decrement: (code: string, d: number) => store.set((s) => ledger.decrement(s, code, d, Date.now())),
   setCount: (code: string, d: number, n: number) => store.set((s) => ledger.setCount(s, code, d, n, Date.now())),

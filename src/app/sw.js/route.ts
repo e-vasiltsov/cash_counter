@@ -24,10 +24,8 @@ self.addEventListener("install", (event) => {
       try {
         const res = await fetch(page, { cache: "no-cache" });
         if (!res.ok) continue;
-        if (page.split("/").length <= 3) {
-          const html = await res.clone().text();
-          for (const m of html.matchAll(/(?:src|href)="(\\/_next\\/static\\/[^"]+)"/g)) found.add(m[1]);
-        }
+        const html = await res.clone().text();
+        for (const m of html.matchAll(/(?:src|href)="(\\/_next\\/static\\/[^"]+)"/g)) found.add(m[1]);
         await cache.put(page, res);
       } catch {}
     }

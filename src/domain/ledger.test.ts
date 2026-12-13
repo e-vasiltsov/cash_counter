@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { CURRENCIES } from "../data/currencies";
 import {
   addDenomination,
   count,
@@ -10,6 +11,7 @@ import {
   increment,
   removeDenomination,
   resetCounts,
+  selectCurrency,
   setCount,
   total,
 } from "./ledger";
@@ -50,6 +52,26 @@ describe("counting", () => {
     expect(total(s, "USD")).toBe(0);
     expect(total(s, "EUR")).toBe(5);
     expect(s.lastEdited.USD).toBe(3);
+  });
+});
+
+describe("selected currency", () => {
+  it("starts on USD and can switch to a known currency without counting as an edit", () => {
+    const s = selectCurrency(emptyLedger(), "EUR");
+    expect(s.selectedCurrency).toBe("EUR");
+    expect(s.lastEdited).toEqual({});
+  });
+
+  it("ignores unknown currency codes", () => {
+    expect(selectCurrency(emptyLedger(), "XXX").selectedCurrency).toBe("USD");
+  });
+});
+
+describe("currency registry", () => {
+  it("matches the iOS app: 118 currencies with their default denominations", () => {
+    expect(CURRENCIES).toHaveLength(118);
+    expect(denominations(emptyLedger(), "USD")).toEqual([0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100]);
+    expect(denominations(emptyLedger(), "MXN")).toEqual([0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]);
   });
 });
 

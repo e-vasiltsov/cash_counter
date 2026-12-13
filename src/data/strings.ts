@@ -9,7 +9,7 @@ export interface AppStrings {
   done: string;
   home: string;
   sidebarTotal: string;
-  currencyBills: string;
+  denominationsNav: string;
   denominationsSubtitle: string;
   edit: string;
   soon: string;
@@ -22,9 +22,9 @@ export interface AppStrings {
   removeAlertTitle: string;
   removeAlertConfirm: string;
   editDenominations: string;
-  clearAll: string;
-  clearAllAlertTitle: string;
-  clearAllAlertConfirm: string;
+  resetCountsButton: string;
+  resetCountsAlertTitle: string;
+  resetCountsAlertConfirm: string;
   splashSubtitle: string;
 }
 
@@ -37,7 +37,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Done",
     "home": "Home",
     "sidebarTotal": "Total",
-    "currencyBills": "Denominations",
+    "denominationsNav": "Denominations",
     "denominationsSubtitle": "Choose a currency to edit its denominations",
     "edit": "Edit",
     "soon": "Soon",
@@ -50,9 +50,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Remove Denomination",
     "removeAlertConfirm": "Remove",
     "editDenominations": "Edit Denominations",
-    "clearAll": "Clear All",
-    "clearAllAlertTitle": "Reset All Counts",
-    "clearAllAlertConfirm": "Reset",
+    "resetCountsButton": "Clear All",
+    "resetCountsAlertTitle": "Reset All Counts",
+    "resetCountsAlertConfirm": "Reset",
     "splashSubtitle": "Keep your balance in check."
   },
   "pl": {
@@ -63,7 +63,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Gotowe",
     "home": "Strona główna",
     "sidebarTotal": "Suma",
-    "currencyBills": "Nominały",
+    "denominationsNav": "Nominały",
     "denominationsSubtitle": "Wybierz walutę, aby edytować nominały",
     "edit": "Edytuj",
     "soon": "Wkrótce",
@@ -76,9 +76,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Usuń nominał",
     "removeAlertConfirm": "Usuń",
     "editDenominations": "Edytuj nominały",
-    "clearAll": "Wyczyść wszystko",
-    "clearAllAlertTitle": "Zresetować wszystkie?",
-    "clearAllAlertConfirm": "Zresetuj",
+    "resetCountsButton": "Wyczyść wszystko",
+    "resetCountsAlertTitle": "Zresetować wszystkie?",
+    "resetCountsAlertConfirm": "Zresetuj",
     "splashSubtitle": "Miej swoje finanse pod kontrolą."
   },
   "ru": {
@@ -89,7 +89,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Готово",
     "home": "Главная",
     "sidebarTotal": "Итого",
-    "currencyBills": "Номиналы",
+    "denominationsNav": "Номиналы",
     "denominationsSubtitle": "Выберите валюту для редактирования номиналов",
     "edit": "Изменить",
     "soon": "Скоро",
@@ -102,9 +102,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Удалить номинал",
     "removeAlertConfirm": "Удалить",
     "editDenominations": "Редактировать номиналы",
-    "clearAll": "Очистить всё",
-    "clearAllAlertTitle": "Сбросить все счётчики?",
-    "clearAllAlertConfirm": "Сбросить",
+    "resetCountsButton": "Очистить всё",
+    "resetCountsAlertTitle": "Сбросить все счётчики?",
+    "resetCountsAlertConfirm": "Сбросить",
     "splashSubtitle": "Держите баланс под контролем."
   },
   "zh": {
@@ -115,7 +115,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "完成",
     "home": "主页",
     "sidebarTotal": "总计",
-    "currencyBills": "面额",
+    "denominationsNav": "面额",
     "denominationsSubtitle": "选择货币以编辑其面额",
     "edit": "编辑",
     "soon": "即将推出",
@@ -128,9 +128,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "删除面额",
     "removeAlertConfirm": "删除",
     "editDenominations": "编辑面额",
-    "clearAll": "全部清除",
-    "clearAllAlertTitle": "重置所有计数",
-    "clearAllAlertConfirm": "重置",
+    "resetCountsButton": "全部清除",
+    "resetCountsAlertTitle": "重置所有计数",
+    "resetCountsAlertConfirm": "重置",
     "splashSubtitle": "掌控您的资产平衡。"
   },
   "hi": {
@@ -141,7 +141,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "हो गया",
     "home": "होम",
     "sidebarTotal": "कुल",
-    "currencyBills": "मूल्यवर्ग",
+    "denominationsNav": "मूल्यवर्ग",
     "denominationsSubtitle": "मूल्यवर्ग संपादित करने के लिए मुद्रा चुनें",
     "edit": "संपादित करें",
     "soon": "जल्द आ रहा है",
@@ -154,9 +154,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "मूल्यवर्ग हटाएं",
     "removeAlertConfirm": "हटाएं",
     "editDenominations": "मूल्यवर्ग संपादित करें",
-    "clearAll": "सब साफ़ करें",
-    "clearAllAlertTitle": "सभी गणना रीसेट करें",
-    "clearAllAlertConfirm": "रीसेट",
+    "resetCountsButton": "सब साफ़ करें",
+    "resetCountsAlertTitle": "सभी गणना रीसेट करें",
+    "resetCountsAlertConfirm": "रीसेट",
     "splashSubtitle": "अपना बैलेंस नियंत्रण में रखें।"
   },
   "es": {
@@ -167,7 +167,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Listo",
     "home": "Inicio",
     "sidebarTotal": "Total",
-    "currencyBills": "Denominaciones",
+    "denominationsNav": "Denominaciones",
     "denominationsSubtitle": "Elige una moneda para editar sus denominaciones",
     "edit": "Editar",
     "soon": "Próximamente",
@@ -180,9 +180,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Eliminar denominación",
     "removeAlertConfirm": "Eliminar",
     "editDenominations": "Editar denominaciones",
-    "clearAll": "Borrar todo",
-    "clearAllAlertTitle": "Restablecer todos los conteos",
-    "clearAllAlertConfirm": "Restablecer",
+    "resetCountsButton": "Borrar todo",
+    "resetCountsAlertTitle": "Restablecer todos los conteos",
+    "resetCountsAlertConfirm": "Restablecer",
     "splashSubtitle": "Mantén tu balance bajo control."
   },
   "ar": {
@@ -193,7 +193,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "تم",
     "home": "الرئيسية",
     "sidebarTotal": "الإجمالي",
-    "currencyBills": "الفئات",
+    "denominationsNav": "الفئات",
     "denominationsSubtitle": "اختر عملة لتعديل فئاتها",
     "edit": "تعديل",
     "soon": "قريباً",
@@ -206,9 +206,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "حذف الفئة",
     "removeAlertConfirm": "حذف",
     "editDenominations": "تعديل الفئات",
-    "clearAll": "مسح الكل",
-    "clearAllAlertTitle": "إعادة تعيين جميع الأعداد",
-    "clearAllAlertConfirm": "إعادة تعيين",
+    "resetCountsButton": "مسح الكل",
+    "resetCountsAlertTitle": "إعادة تعيين جميع الأعداد",
+    "resetCountsAlertConfirm": "إعادة تعيين",
     "splashSubtitle": "حافظ على توازن حساباتك."
   },
   "fr": {
@@ -219,7 +219,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Terminé",
     "home": "Accueil",
     "sidebarTotal": "Total",
-    "currencyBills": "Coupures",
+    "denominationsNav": "Coupures",
     "denominationsSubtitle": "Choisissez une devise pour modifier ses coupures",
     "edit": "Modifier",
     "soon": "Bientôt",
@@ -232,9 +232,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Supprimer la coupure",
     "removeAlertConfirm": "Supprimer",
     "editDenominations": "Modifier les coupures",
-    "clearAll": "Tout effacer",
-    "clearAllAlertTitle": "Réinitialiser tous les comptes",
-    "clearAllAlertConfirm": "Réinitialiser",
+    "resetCountsButton": "Tout effacer",
+    "resetCountsAlertTitle": "Réinitialiser tous les comptes",
+    "resetCountsAlertConfirm": "Réinitialiser",
     "splashSubtitle": "Gardez votre solde sous contrôle."
   },
   "bn": {
@@ -245,7 +245,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "সম্পন্ন",
     "home": "হোম",
     "sidebarTotal": "মোট",
-    "currencyBills": "মূল্যমান",
+    "denominationsNav": "মূল্যমান",
     "denominationsSubtitle": "মূল্যমান সম্পাদনা করতে মুদ্রা বেছে নিন",
     "edit": "সম্পাদনা",
     "soon": "শীঘ্রই",
@@ -258,9 +258,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "মূল্যমান সরান",
     "removeAlertConfirm": "সরান",
     "editDenominations": "মূল্যমান সম্পাদনা",
-    "clearAll": "সব মুছুন",
-    "clearAllAlertTitle": "সব গণনা রিসেট করুন",
-    "clearAllAlertConfirm": "রিসেট",
+    "resetCountsButton": "সব মুছুন",
+    "resetCountsAlertTitle": "সব গণনা রিসেট করুন",
+    "resetCountsAlertConfirm": "রিসেট",
     "splashSubtitle": "আপনার ব্যালেন্স নিয়ন্ত্রণে রাখুন।"
   },
   "pt": {
@@ -271,7 +271,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Concluído",
     "home": "Início",
     "sidebarTotal": "Total",
-    "currencyBills": "Denominações",
+    "denominationsNav": "Denominações",
     "denominationsSubtitle": "Escolha uma moeda para editar as suas denominações",
     "edit": "Editar",
     "soon": "Em breve",
@@ -284,9 +284,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Remover denominação",
     "removeAlertConfirm": "Remover",
     "editDenominations": "Editar denominações",
-    "clearAll": "Limpar tudo",
-    "clearAllAlertTitle": "Redefinir todas as contagens",
-    "clearAllAlertConfirm": "Redefinir",
+    "resetCountsButton": "Limpar tudo",
+    "resetCountsAlertTitle": "Redefinir todas as contagens",
+    "resetCountsAlertConfirm": "Redefinir",
     "splashSubtitle": "Mantenha o seu saldo sob controlo."
   },
   "ur": {
@@ -297,7 +297,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "ہو گیا",
     "home": "ہوم",
     "sidebarTotal": "کل",
-    "currencyBills": "مالیت",
+    "denominationsNav": "مالیت",
     "denominationsSubtitle": "مالیت ترتیب دینے کے لیے کرنسی منتخب کریں",
     "edit": "ترتیب دیں",
     "soon": "جلد آ رہا ہے",
@@ -310,9 +310,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "مالیت ہٹائیں",
     "removeAlertConfirm": "ہٹائیں",
     "editDenominations": "مالیت ترتیب دیں",
-    "clearAll": "سب صاف کریں",
-    "clearAllAlertTitle": "تمام گنتی دوبارہ ترتیب دیں",
-    "clearAllAlertConfirm": "دوبارہ ترتیب",
+    "resetCountsButton": "سب صاف کریں",
+    "resetCountsAlertTitle": "تمام گنتی دوبارہ ترتیب دیں",
+    "resetCountsAlertConfirm": "دوبارہ ترتیب",
     "splashSubtitle": "اپنا توازن قابو میں رکھیں۔"
   },
   "id": {
@@ -323,7 +323,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Selesai",
     "home": "Beranda",
     "sidebarTotal": "Total",
-    "currencyBills": "Pecahan",
+    "denominationsNav": "Pecahan",
     "denominationsSubtitle": "Pilih mata uang untuk mengubah pecahan",
     "edit": "Edit",
     "soon": "Segera",
@@ -336,9 +336,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Hapus pecahan",
     "removeAlertConfirm": "Hapus",
     "editDenominations": "Edit pecahan",
-    "clearAll": "Hapus semua",
-    "clearAllAlertTitle": "Reset semua hitungan",
-    "clearAllAlertConfirm": "Reset",
+    "resetCountsButton": "Hapus semua",
+    "resetCountsAlertTitle": "Reset semua hitungan",
+    "resetCountsAlertConfirm": "Reset",
     "splashSubtitle": "Jaga keseimbangan keuangan Anda."
   },
   "de": {
@@ -349,7 +349,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Fertig",
     "home": "Startseite",
     "sidebarTotal": "Gesamt",
-    "currencyBills": "Stückelungen",
+    "denominationsNav": "Stückelungen",
     "denominationsSubtitle": "Währung wählen, um Stückelungen zu bearbeiten",
     "edit": "Bearbeiten",
     "soon": "Demnächst",
@@ -362,9 +362,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Stückelung entfernen",
     "removeAlertConfirm": "Entfernen",
     "editDenominations": "Stückelungen bearbeiten",
-    "clearAll": "Alles löschen",
-    "clearAllAlertTitle": "Alle Zählungen zurücksetzen",
-    "clearAllAlertConfirm": "Zurücksetzen",
+    "resetCountsButton": "Alles löschen",
+    "resetCountsAlertTitle": "Alle Zählungen zurücksetzen",
+    "resetCountsAlertConfirm": "Zurücksetzen",
     "splashSubtitle": "Behalten Sie Ihr Gleichgewicht im Blick."
   },
   "ja": {
@@ -375,7 +375,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "完了",
     "home": "ホーム",
     "sidebarTotal": "合計",
-    "currencyBills": "金種",
+    "denominationsNav": "金種",
     "denominationsSubtitle": "金種を編集する通貨を選択してください",
     "edit": "編集",
     "soon": "近日公開",
@@ -388,9 +388,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "金種を削除",
     "removeAlertConfirm": "削除",
     "editDenominations": "金種を編集",
-    "clearAll": "すべてクリア",
-    "clearAllAlertTitle": "すべての数をリセット",
-    "clearAllAlertConfirm": "リセット",
+    "resetCountsButton": "すべてクリア",
+    "resetCountsAlertTitle": "すべての数をリセット",
+    "resetCountsAlertConfirm": "リセット",
     "splashSubtitle": "残高をしっかり管理しましょう。"
   },
   "pcm": {
@@ -401,7 +401,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Done",
     "home": "Home",
     "sidebarTotal": "Total",
-    "currencyBills": "Denominations",
+    "denominationsNav": "Denominations",
     "denominationsSubtitle": "Pick currency to edit im denominations",
     "edit": "Edit",
     "soon": "Coming soon",
@@ -414,9 +414,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Remove Denomination",
     "removeAlertConfirm": "Remove",
     "editDenominations": "Edit Denominations",
-    "clearAll": "Clear All",
-    "clearAllAlertTitle": "Reset All Counts",
-    "clearAllAlertConfirm": "Reset",
+    "resetCountsButton": "Clear All",
+    "resetCountsAlertTitle": "Reset All Counts",
+    "resetCountsAlertConfirm": "Reset",
     "splashSubtitle": "Keep your money in check."
   },
   "mr": {
@@ -427,7 +427,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "झाले",
     "home": "मुख्यपृष्ठ",
     "sidebarTotal": "एकूण",
-    "currencyBills": "मूल्यवर्ग",
+    "denominationsNav": "मूल्यवर्ग",
     "denominationsSubtitle": "मूल्यवर्ग संपादित करण्यासाठी चलन निवडा",
     "edit": "संपादित करा",
     "soon": "लवकरच",
@@ -440,9 +440,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "मूल्यवर्ग काढा",
     "removeAlertConfirm": "काढा",
     "editDenominations": "मूल्यवर्ग संपादित करा",
-    "clearAll": "सर्व साफ करा",
-    "clearAllAlertTitle": "सर्व मोजणी रीसेट करा",
-    "clearAllAlertConfirm": "रीसेट",
+    "resetCountsButton": "सर्व साफ करा",
+    "resetCountsAlertTitle": "सर्व मोजणी रीसेट करा",
+    "resetCountsAlertConfirm": "रीसेट",
     "splashSubtitle": "तुमची शिल्लक नियंत्रणात ठेवा."
   },
   "te": {
@@ -453,7 +453,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "పూర్తయింది",
     "home": "హోమ్",
     "sidebarTotal": "మొత్తం",
-    "currencyBills": "విలువలు",
+    "denominationsNav": "విలువలు",
     "denominationsSubtitle": "విలువలు సవరించడానికి కరెన్సీ ఎంచుకోండి",
     "edit": "సవరించు",
     "soon": "త్వరలో",
@@ -466,9 +466,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "విలువ తొలగించు",
     "removeAlertConfirm": "తొలగించు",
     "editDenominations": "విలువలు సవరించు",
-    "clearAll": "అన్నీ తొలగించు",
-    "clearAllAlertTitle": "అన్ని లెక్కలు రీసెట్ చేయండి",
-    "clearAllAlertConfirm": "రీసెట్",
+    "resetCountsButton": "అన్నీ తొలగించు",
+    "resetCountsAlertTitle": "అన్ని లెక్కలు రీసెట్ చేయండి",
+    "resetCountsAlertConfirm": "రీసెట్",
     "splashSubtitle": "మీ బ్యాలెన్స్‌ను నియంత్రణలో ఉంచండి."
   },
   "tr": {
@@ -479,7 +479,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Tamam",
     "home": "Anasayfa",
     "sidebarTotal": "Toplam",
-    "currencyBills": "Kupürler",
+    "denominationsNav": "Kupürler",
     "denominationsSubtitle": "Kupürlerini düzenlemek için para birimi seçin",
     "edit": "Düzenle",
     "soon": "Yakında",
@@ -492,9 +492,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Kupürü kaldır",
     "removeAlertConfirm": "Kaldır",
     "editDenominations": "Kupürleri düzenle",
-    "clearAll": "Tümünü temizle",
-    "clearAllAlertTitle": "Tüm sayımları sıfırla",
-    "clearAllAlertConfirm": "Sıfırla",
+    "resetCountsButton": "Tümünü temizle",
+    "resetCountsAlertTitle": "Tüm sayımları sıfırla",
+    "resetCountsAlertConfirm": "Sıfırla",
     "splashSubtitle": "Dengenizi kontrol altında tutun."
   },
   "ta": {
@@ -505,7 +505,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "முடிந்தது",
     "home": "முகப்பு",
     "sidebarTotal": "மொத்தம்",
-    "currencyBills": "மதிப்பீடுகள்",
+    "denominationsNav": "மதிப்பீடுகள்",
     "denominationsSubtitle": "மதிப்பீடுகளை திருத்த நாணயத்தை தேர்வு செய்யுங்கள்",
     "edit": "திருத்து",
     "soon": "விரைவில்",
@@ -518,9 +518,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "மதிப்பீட்டை நீக்கு",
     "removeAlertConfirm": "நீக்கு",
     "editDenominations": "மதிப்பீடுகளை திருத்து",
-    "clearAll": "அனைத்தையும் அழி",
-    "clearAllAlertTitle": "அனைத்து எண்ணிக்கைகளையும் மீட்டமை",
-    "clearAllAlertConfirm": "மீட்டமை",
+    "resetCountsButton": "அனைத்தையும் அழி",
+    "resetCountsAlertTitle": "அனைத்து எண்ணிக்கைகளையும் மீட்டமை",
+    "resetCountsAlertConfirm": "மீட்டமை",
     "splashSubtitle": "உங்கள் இருப்பை கட்டுக்குள் வையுங்கள்."
   },
   "vi": {
@@ -531,7 +531,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Xong",
     "home": "Trang chủ",
     "sidebarTotal": "Tổng cộng",
-    "currencyBills": "Mệnh giá",
+    "denominationsNav": "Mệnh giá",
     "denominationsSubtitle": "Chọn tiền tệ để chỉnh sửa mệnh giá",
     "edit": "Chỉnh sửa",
     "soon": "Sắp có",
@@ -544,9 +544,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Xóa mệnh giá",
     "removeAlertConfirm": "Xóa",
     "editDenominations": "Chỉnh sửa mệnh giá",
-    "clearAll": "Xóa tất cả",
-    "clearAllAlertTitle": "Đặt lại tất cả số đếm",
-    "clearAllAlertConfirm": "Đặt lại",
+    "resetCountsButton": "Xóa tất cả",
+    "resetCountsAlertTitle": "Đặt lại tất cả số đếm",
+    "resetCountsAlertConfirm": "Đặt lại",
     "splashSubtitle": "Giữ số dư của bạn trong tầm kiểm soát."
   },
   "uk": {
@@ -557,7 +557,7 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "done": "Готово",
     "home": "Головна",
     "sidebarTotal": "Разом",
-    "currencyBills": "Номінали",
+    "denominationsNav": "Номінали",
     "denominationsSubtitle": "Виберіть валюту для редагування номіналів",
     "edit": "Редагувати",
     "soon": "Незабаром",
@@ -570,9 +570,9 @@ export const STRINGS: Record<LanguageCode, AppStrings> = {
     "removeAlertTitle": "Видалити номінал",
     "removeAlertConfirm": "Видалити",
     "editDenominations": "Редагувати номінали",
-    "clearAll": "Очистити все",
-    "clearAllAlertTitle": "Скинути всі лічильники?",
-    "clearAllAlertConfirm": "Скинути",
+    "resetCountsButton": "Очистити все",
+    "resetCountsAlertTitle": "Скинути всі лічильники?",
+    "resetCountsAlertConfirm": "Скинути",
     "splashSubtitle": "Тримайте свій баланс під контролем."
   }
 };

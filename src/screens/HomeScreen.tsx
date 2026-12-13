@@ -55,7 +55,7 @@ export function HomeScreen() {
             className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-destructive/10 py-3 text-[15px] font-semibold text-destructive"
           >
             <Trash2 size={16} />
-            {t.clearAll}
+            {t.resetCountsButton}
           </button>
         </div>
       </div>
@@ -71,9 +71,9 @@ export function HomeScreen() {
 
       <ConfirmDialog
         open={confirmReset}
-        title={t.clearAllAlertTitle}
+        title={t.resetCountsAlertTitle}
         message={`${currency.flag} ${currency.code}`}
-        confirmLabel={t.clearAllAlertConfirm}
+        confirmLabel={t.resetCountsAlertConfirm}
         cancelLabel={t.cancel}
         onConfirm={() => actions.resetCounts(currency.code)}
         onClose={() => setConfirmReset(false)}
