@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* iOS system colors */
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-secondary: #f2f2f7;
+  --fill-tertiary: rgb(118 118 128 / 0.12);
+  --gray6: #f2f2f7;
+  --gray4: #d1d1d6;
+  --label: #000000;
+  --label-secondary: rgb(60 60 67 / 0.6);
+  --separator: rgb(60 60 67 / 0.29);
+  --accent: #ff9500;
+  --destructive: #ff3b30;
+  --tint: #007aff;
+  --sheet: #ffffff;
+  --backdrop-page: #e5e5ea;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --bg-secondary: #1c1c1e;
+  --fill-tertiary: rgb(118 118 128 / 0.24);
+  --gray6: #1c1c1e;
+  --gray4: #3a3a3c;
+  --label: #ffffff;
+  --label-secondary: rgb(235 235 245 / 0.6);
+  --separator: rgb(84 84 88 / 0.6);
+  --accent: #ff9f0a;
+  --destructive: #ff453a;
+  --tint: #0a84ff;
+  --sheet: #1c1c1e;
+  --backdrop-page: #111113;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-fill-tertiary: var(--fill-tertiary);
+  --color-gray6: var(--gray6);
+  --color-gray4: var(--gray4);
+  --color-label: var(--label);
+  --color-label-secondary: var(--label-secondary);
+  --color-separator: var(--separator);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-tint: var(--tint);
+  --color-sheet: var(--sheet);
+  --color-sidebar: #141419;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--backdrop-page);
+  color: var(--label);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ---------- Splash ---------- */
+
+.splash {
+  animation: splash-out 0.4s ease-in-out 1.6s forwards;
+}
+.splash-icon {
+  opacity: 0;
+  transform: scale(0.5);
+  animation: splash-icon 0.6s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+}
+.splash-title {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: splash-title 0.5s ease-out 0.35s forwards;
+}
+.splash-subtitle {
+  opacity: 0;
+  animation: splash-fade 0.4s ease-out 0.55s forwards;
+}
+[data-splash="skip"] .splash {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
+@keyframes splash-icon {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes splash-title {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes splash-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Native dialog (iOS alert) ---------- */
+
+dialog.alert::backdrop {
+  background: rgb(0 0 0 / 0.4);
 }
