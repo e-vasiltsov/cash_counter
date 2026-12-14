@@ -1,4 +1,5 @@
 import { LANGUAGES } from "@/data/languages";
+import { BASE_PATH } from "@/lib/base-path";
 import { LANGUAGE_KEY, RTL_LANGUAGES, SPLASH_SESSION_KEY, THEME_KEY } from "./keys";
 
 /**
@@ -17,6 +18,6 @@ if(langs.indexOf(l)<0){l="en";var n=navigator.languages||[navigator.language];fo
 if(l!=="en")d.setAttribute("data-lang-pending","");
 d.lang=l;d.dir=${JSON.stringify(RTL_LANGUAGES)}.indexOf(l)>=0?"rtl":"ltr";
 var s=sessionStorage.getItem(${JSON.stringify(SPLASH_SESSION_KEY)});
-d.setAttribute("data-splash",!s&&location.pathname==="/"?"play":"skip");
+d.setAttribute("data-splash",!s&&location.pathname===${JSON.stringify(BASE_PATH + "/")}?"play":"skip");
 sessionStorage.setItem(${JSON.stringify(SPLASH_SESSION_KEY)},"1");
 }catch(e){d.setAttribute("data-splash","skip")}})()`;

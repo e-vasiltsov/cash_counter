@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Banknote, House, SquareEqual, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/useI18n";
 import { useEscape } from "./useEscape";
+import { withBase } from "@/lib/base-path";
 
 export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { t } = useI18n();
@@ -34,7 +35,7 @@ export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
       >
         <div className="flex flex-col gap-1.5 px-5 pt-16 pb-6">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-          <img src="/sidebar-icon.png" alt="" className="size-14 rounded-full bg-white p-2" />
+          <img src={withBase("/sidebar-icon.png")} alt="" className="size-14 rounded-full bg-white p-2" />
           <span className="text-[22px] font-bold">{t.appTitle}</span>
           <span className="text-xs text-white/50">{t.sidebarSubtitle}</span>
         </div>

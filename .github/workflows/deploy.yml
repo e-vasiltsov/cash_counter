@@ -28,7 +28,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # base_path is "/<repo>" for project pages, "" for a USERNAME.github.io repo
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
