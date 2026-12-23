@@ -16,15 +16,23 @@ function context(): AudioContext | null {
   const Ctor =
     window.AudioContext ??
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctor) return null;
+  if (!Ctor) {
+    console.warn("[sound] Web Audio not supported");
+    return null;
+  }
   try {
     // iOS 16.4+: let Web Audio play even when the silent switch is on.
     const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
     if (session) session.type = "playback";
-  } catch {
-    // Not supported; ignore.
+  } catch (err) {
+    console.warn("[sound] audioSession.type failed:", err);
   }
-  ctx = new Ctor();
+  try {
+    ctx = new Ctor();
+  } catch (err) {
+    console.warn("[sound] AudioContext creation failed:", err);
+    return null;
+  }
   return ctx;
 }
 
@@ -36,11 +44,16 @@ export function installAudioUnlock(): void {
   const unlock = () => {
     const c = context();
     if (!c) return;
-    void c.resume().then(() => {
-      if (c.state === "running") {
-        for (const e of UNLOCK_EVENTS) document.removeEventListener(e, unlock, true);
-      }
-    });
+    c.resume().then(
+      () => {
+        if (c.state === "running") {
+          for (const e of UNLOCK_EVENTS) document.removeEventListener(e, unlock, true);
+        } else {
+          console.warn("[sound] unlock: context still", c.state);
+        }
+      },
+      (err) => console.warn("[sound] unlock resume rejected:", err),
+    );
   };
   for (const e of UNLOCK_EVENTS) document.addEventListener(e, unlock, true);
 }
@@ -50,7 +63,9 @@ export function playClick(): void {
   const c = context();
   if (!c) return;
   // Re-resume inside the gesture in case iOS suspended the context (e.g. after backgrounding).
-  if (c.state !== "running") void c.resume();
+  if (c.state !== "running") {
+    c.resume().catch((err) => console.warn("[sound] resume rejected:", err));
+  }
 
   const now = c.currentTime;
   const osc = c.createOscillator();

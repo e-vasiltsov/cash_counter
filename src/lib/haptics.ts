@@ -30,14 +30,16 @@ export function initFeedback(): void {
 export function hapticTap(): void {
   try {
     playClick();
-  } catch {
-    // Sound is best-effort.
+  } catch (err) {
+    // Sound is best-effort, but leave a trace for debugging.
+    console.warn("[feedback] sound threw:", err);
   }
   try {
     void haptics()
       .trigger(TAP_PATTERN)
-      .catch(() => {});
-  } catch {
-    // Haptics are best-effort.
+      .catch((err) => console.warn("[feedback] haptic rejected:", err));
+  } catch (err) {
+    // Haptics are best-effort, but leave a trace for debugging.
+    console.warn("[feedback] haptic threw:", err);
   }
 }
