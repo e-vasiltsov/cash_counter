@@ -9,7 +9,9 @@ let instance: WebHaptics | null | undefined;
 function haptics(): WebHaptics | null {
   if (instance === undefined) {
     console.log("[haptics] isSupported:", WebHaptics.isSupported);
-    instance = WebHaptics.isSupported ? new WebHaptics() : null;
+    instance = WebHaptics.isSupported ? new WebHaptics({
+      debug: true
+    }) : null;
   }
   return instance;
 }
