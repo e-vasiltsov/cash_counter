@@ -1,36 +1,43 @@
 import { WebHaptics } from "web-haptics";
+import { installAudioUnlock, playClick } from "./sound";
 
 /** Two short pulses: a light tap, then a firm one. */
 const TAP_PATTERN = [{ duration: 30 }, { delay: 60, duration: 40, intensity: 1 }];
 
-let instance: WebHaptics | null | undefined;
+let instance: WebHaptics | undefined;
 
-/** Created on first use so the static export never touches `window`/`navigator` at import time. */
-function haptics(): WebHaptics | null {
-  if (instance === undefined) {
-    console.log("[haptics] isSupported:", WebHaptics.isSupported);
-    instance = WebHaptics.isSupported ? new WebHaptics({
-      debug: true
-    }) : null;
-  }
+/**
+ * Created on first use so the static export never touches `window`/`navigator` at import time.
+ *
+ * Deliberately not gated on `WebHaptics.isSupported`: iOS Safari has no Vibration API, and the
+ * library falls back to a hidden `<input type="checkbox" switch>` click there (iOS 18+), which
+ * produces a system haptic.
+ */
+function haptics(): WebHaptics {
+  instance ??= new WebHaptics();
   return instance;
 }
 
-/** Plays the button-tap haptic where supported; never throws and never affects the caller. */
+/** Call once on the client so audio is unlocked by the user's first touch. */
+export function initFeedback(): void {
+  installAudioUnlock();
+}
+
+/**
+ * Plays the button-tap sound + haptic; never throws and never affects the caller.
+ * Must be called synchronously from a user-gesture handler (iOS ignores it otherwise).
+ */
 export function hapticTap(): void {
-  console.log("[haptics] hapticTap called");
   try {
-    const h = haptics();
-    if (!h) {
-      console.log("[haptics] skipped: unsupported");
-      return;
-    }
-    h.trigger(TAP_PATTERN).then(
-      () => console.log("[haptics] trigger resolved"),
-      (err) => console.log("[haptics] trigger rejected:", err),
-    );
-  } catch (err) {
+    playClick();
+  } catch {
+    // Sound is best-effort.
+  }
+  try {
+    void haptics()
+      .trigger(TAP_PATTERN)
+      .catch(() => {});
+  } catch {
     // Haptics are best-effort.
-    console.log("[haptics] threw:", err);
   }
 }
