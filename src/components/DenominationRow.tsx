@@ -2,7 +2,8 @@
 
 import { CircleMinus, CirclePlus } from "lucide-react";
 import { useState } from "react";
-import { count as countOf, subtotal as subtotalOf, type Ledger } from "@/domain/ledger";
+import { count as countOf, MAX_COUNT, subtotal as subtotalOf, type Ledger } from "@/domain/ledger";
+import { hapticTap } from "@/lib/haptics";
 import { useI18n } from "@/i18n/useI18n";
 import type { LedgerActions } from "@/state/ledger-store";
 
@@ -37,7 +38,10 @@ export function DenominationRow({
         <button
           type="button"
           aria-label={`− ${format(denomination)}`}
-          onClick={() => actions.decrement(code, denomination)}
+          onClick={() => {
+            if (count > 0) hapticTap();
+            actions.decrement(code, denomination);
+          }}
           className={`flex size-11 shrink-0 items-center justify-center ${count > 0 ? "text-accent" : "text-label-secondary"}`}
         >
           <CircleMinus size={24} strokeWidth={1.6} />
@@ -60,7 +64,10 @@ export function DenominationRow({
         <button
           type="button"
           aria-label={`+ ${format(denomination)}`}
-          onClick={() => actions.increment(code, denomination)}
+          onClick={() => {
+            if (count < MAX_COUNT) hapticTap();
+            actions.increment(code, denomination);
+          }}
           className="flex size-11 shrink-0 items-center justify-center text-accent"
         >
           <CirclePlus size={24} strokeWidth={1.6} />
